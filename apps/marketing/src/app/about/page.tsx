@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 
 const CHAPTERS = [
   { numeral: 'I', title: 'The first chain', body: 'A single bench, a coil of gold wire and a goldsmith who made chains that lasted.' },
-  { numeral: 'II', title: 'A name in the family', body: 'Word passed from one wedding to the next, and families came back for every occasion after.' },
+  { numeral: 'II', title: 'A name in the family', body: 'Word passed from one wedding to the next, and families came back for every occasions after.' },
   { numeral: 'III', title: 'Beyond the chain', body: 'The same patience turned to necklaces, bangles and earrings, all still made by hand.' },
   { numeral: 'IV', title: 'The house today', body: 'A showroom where gold, silver and diamond pieces can be held, weighed and chosen in person.' },
 ];
