@@ -13,8 +13,8 @@ import { aboutSlot, homeSlot } from '@/lib/imageSlots';
 import { SHOWROOMS, STORE } from '@/constants/store';
 
 export const metadata: Metadata = {
-  title: 'Jewellery Showroom at Town Hall, Coimbatore',
-  description: `Visit the ${STORE.name} jewellery showroom at Town Hall, Coimbatore, for BIS hallmarked gold, 925/999 silver and certified diamond jewellery. Open Monday to Saturday.`,
+  title: 'Showroom at Town Hall: Hours and Directions',
+  description: `Plan your visit to the ${STORE.name} showroom at Town Hall, Coimbatore: opening hours, directions, booking a private counter and what to expect when you come in.`,
   alternates: { canonical: '/stores' },
 };
 
@@ -43,10 +43,10 @@ export default function StoresPage() {
         <section aria-labelledby="stores-heading" className="pt-12 md:pt-20">
           <div className="container-page grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
             <Reveal className="lg:col-span-6">
-              <p className="lux-eyebrow">Our Showroom</p>
-              <h1 id="stores-heading" className="lux-display mt-4" style={{ fontSize: 'clamp(2.4rem, 5vw, 4rem)' }}>
+              <h1 id="stores-heading" className="lux-eyebrow">Sakthi Chains Showroom, Town Hall</h1>
+              <p className="lux-display mt-4" style={{ fontSize: 'clamp(2.4rem, 5vw, 4rem)' }}>
                 Visit <em>the House</em>
-              </h1>
+              </p>
               <p className="lux-body mt-6">
                 Jewellery is best judged in the hand. See gold, diamond and silver pieces in person at our showroom on
                 Karuppa Goundar Street, Town Hall, Coimbatore.

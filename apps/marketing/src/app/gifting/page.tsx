@@ -5,7 +5,7 @@ import { Box, Container, Typography, Button } from '@mui/material';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: "Gold, Diamond & Silver Jewellery Gifts in Coimbatore",
+  title: "Gold, Silver & Diamond Jewellery Gifts",
   description: "Gold, diamond and silver jewellery gifts from Sakthi Chains, Coimbatore: first gold for children, anniversary and birthday pieces, wrapped properly. Book a visit to choose in person.",
   alternates: { canonical: '/gifting' },
 };
@@ -18,6 +18,7 @@ export default function GiftingPage() {
         <Box component="header" sx={{ mb: 12 }}>
           <Typography
             variant="overline"
+            component="h1"
             sx={{
               display: 'block',
               mb: 2,
@@ -25,10 +26,11 @@ export default function GiftingPage() {
               letterSpacing: '0.2em'
             }}
           >
-            Art of Giving
+            Gold, Silver &amp; Diamond Gifts
           </Typography>
           <Typography
             variant="h1"
+            component="p"
             sx={{
               fontSize: { xs: '2.5rem', md: '3.5rem' },
               color: '#241012',

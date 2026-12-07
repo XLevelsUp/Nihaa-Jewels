@@ -107,15 +107,15 @@ export default function StaticBrandHero() {
         style={reduceMotion ? undefined : { opacity: copyOpacity, y: copyY }}
         className="container-page absolute inset-x-0 bottom-0 flex flex-col items-center pb-24 text-center md:pb-28"
       >
-        <motion.p
+        <motion.h1
           {...reveal(0)}
           className="text-[0.62rem] font-medium uppercase tracking-[0.42em] md:text-[0.68rem]"
           style={{ color: 'var(--c-champagne)' }}
         >
           Sakthi Chains &middot; Gold, Diamond &amp; Silver Jewellery
-        </motion.p>
+        </motion.h1>
 
-        <motion.h1
+        <motion.p
           {...reveal(0.25)}
           className="mt-4"
           style={{
@@ -128,7 +128,7 @@ export default function StaticBrandHero() {
           }}
         >
           Fine jewellery, <em style={{ fontStyle: 'italic' }}>shaped by hand</em>
-        </motion.h1>
+        </motion.p>
 
         <motion.div {...reveal(0.6)} className="mt-8">
           <Link

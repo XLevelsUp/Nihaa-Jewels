@@ -81,6 +81,9 @@ export default function Footer() {
               >
                 Open in Google Maps
               </a>
+              <Link href="/jewellery-shop-in-coimbatore" className="mt-1 block opacity-85 hover:opacity-100">
+                Our jewellery shop in Coimbatore
+              </Link>
             </Row>
             <Row icon={<Clock size={16} />}>
               <OpenNow />

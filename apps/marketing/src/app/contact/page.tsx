@@ -56,10 +56,10 @@ export default function ContactPage() {
         <section aria-labelledby="contact-heading" className="pt-12 md:pt-20">
           <div className="container-page">
             <Reveal className="max-w-2xl">
-              <p className="lux-eyebrow">Contact</p>
-              <h1 id="contact-heading" className="lux-display mt-4" style={{ fontSize: 'clamp(2.4rem, 5vw, 4rem)' }}>
+              <h1 id="contact-heading" className="lux-eyebrow">Contact Sakthi Chains</h1>
+              <p className="lux-display mt-4" style={{ fontSize: 'clamp(2.4rem, 5vw, 4rem)' }}>
                 We are <em>here to help</em>
-              </h1>
+              </p>
               <p className="lux-body mt-6">
                 A question about a piece, a price or a commission, or a time to visit. Choose whatever is easiest for you.
               </p>

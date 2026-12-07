@@ -86,7 +86,7 @@ export default async function LocalGuide() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <div className="container-page grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-8">
         <Reveal className="lg:col-span-5">
-          <p className="lux-eyebrow">Jewellery Shop in Coimbatore</p>
+          <p className="lux-eyebrow">Good to Know</p>
           <h2 id="local-guide-heading" className="lux-display mt-4" style={{ fontSize: 'clamp(2rem, 3.8vw, 3rem)' }}>
             Gold, diamond and silver, <em>under one roof</em>
           </h2>

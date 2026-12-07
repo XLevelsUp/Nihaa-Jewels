@@ -59,10 +59,10 @@ export default function CustomDesignPage() {
         <section aria-labelledby="bespoke-heading" className="pt-12 md:pt-20">
           <div className="container-page grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
             <Reveal className="lg:col-span-6">
-              <p className="lux-eyebrow">Bespoke Commissions</p>
-              <h1 id="bespoke-heading" className="lux-display mt-4" style={{ fontSize: 'clamp(2.4rem, 5vw, 4rem)' }}>
+              <h1 id="bespoke-heading" className="lux-eyebrow">Custom Jewellery, Made to Order</h1>
+              <p className="lux-display mt-4" style={{ fontSize: 'clamp(2.4rem, 5vw, 4rem)' }}>
                 Your idea, <em>made to order</em>
-              </h1>
+              </p>
               <p className="lux-body mt-6">
                 Bring a sketch, an heirloom or only an idea. We craft bespoke gold commissions at our bench with the price
                 shared before work begins, and take diamond and silver commission enquiries on request.
