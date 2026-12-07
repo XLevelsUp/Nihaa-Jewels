@@ -11,7 +11,7 @@ import BookVisitButton from '@/components/ui/BookVisitButton';
 import { aboutSlot } from '@/lib/imageSlots';
 
 export const metadata: Metadata = {
-  title: 'Jewellery Care Guide: Gold, Silver and Diamond',
+  title: 'Jewellery Care Guide: Gold, Silver, Diamond',
   description:
     'How to wear, clean and store gold, silver and diamond jewellery: gentle cleaning at home, keeping silver bright, storing chains and diamonds safely, and check-ups at our showroom.',
   alternates: { canonical: '/care-guide' },
@@ -115,10 +115,10 @@ export default function CareGuidePage() {
         <section aria-labelledby="care-heading" className="pt-12 md:pt-20">
           <div className="container-page grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
             <Reveal className="lg:col-span-6">
-              <p className="lux-eyebrow">Care Guide</p>
-              <h1 id="care-heading" className="lux-display mt-4" style={{ fontSize: 'clamp(2.4rem, 5vw, 4rem)' }}>
+              <h1 id="care-heading" className="lux-eyebrow">Jewellery Care Guide</h1>
+              <p className="lux-display mt-4" style={{ fontSize: 'clamp(2.4rem, 5vw, 4rem)' }}>
                 Gold that lasts <em>a lifetime</em>
-              </h1>
+              </p>
               <p className="lux-body mt-6">
                 Gold does not tarnish, but it is soft, and it picks up the marks of daily life. A few simple habits keep
                 every piece looking the way it did on the day it was made.

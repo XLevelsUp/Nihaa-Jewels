@@ -49,7 +49,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     template: `%s | ${STORE.name}`,
-    default: `${STORE.name} | Gold, Diamond & Silver Jewellery Shop in Coimbatore`,
+    default: `${STORE.name} | Gold, Silver & Diamond Jewellery`,
   },
   description:
     "BIS hallmarked gold, 925/999 silver and certified diamond jewellery at Town Hall, Coimbatore. Priced at today's rates; book a showroom visit.",

@@ -19,14 +19,13 @@ const UpClose = dynamic(() => import('@/components/sections/UpClose'));
 const HousePromise = dynamic(() => import('@/components/sections/HousePromise'));
 const MadeForYou = dynamic(() => import('@/components/sections/MadeForYou'));
 const InstagramFeed = dynamic(() => import('@/components/sections/InstagramFeed'));
-const LocalGuide = dynamic(() => import('@/components/sections/LocalGuide'));
 const VisitUs = dynamic(() => import('@/components/sections/VisitUs'));
 const Footer = dynamic(() => import('@/components/sections/Footer'));
 
 export const metadata: Metadata = {
-  title: { absolute: 'Sakthi Chains | Gold, Diamond & Silver Jewellery Shop in Coimbatore' },
+  title: { absolute: 'Sakthi Chains | Gold, Silver & Diamond Jewellery' },
   description:
-    'Sakthi Chains, a gold jewellery shop in Coimbatore: gold chains for men and women, earrings, bangles and bridal sets, plus diamond and silver. Book a visit.',
+    'BIS hallmarked gold, 925 and 999 silver, and certified diamond jewellery from Sakthi Chains: chains, necklaces, bangles and bridal sets, priced at today’s rates.',
   alternates: { canonical: '/' },
 };
 
@@ -51,7 +50,6 @@ export default function Home() {
       <HousePromise />
       <MadeForYou />
       <InstagramFeed />
-      <LocalGuide />
       <VisitUs showroom={homeSlot('visitShowroom')} />
       <Footer />
     </div>

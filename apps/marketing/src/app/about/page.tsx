@@ -79,14 +79,13 @@ export default function AboutPage() {
         />
         <div className="container-page absolute inset-x-0 bottom-0 pb-16 md:pb-24">
           <Reveal>
-            <p className="lux-eyebrow" style={{ color: 'var(--c-champagne)' }}>Our Story</p>
-            <h1
-              id="about-heading"
+            <h1 id="about-heading" className="lux-eyebrow" style={{ color: 'var(--c-champagne)' }}>About Sakthi Chains</h1>
+            <p
               className="lux-display mt-5 max-w-[14ch]"
               style={{ fontSize: 'clamp(2.6rem, 6vw, 5.2rem)', color: '#F7ECD9' }}
             >
               A house built on <em style={{ color: 'var(--c-champagne)' }}>a single thread of gold</em>
-            </h1>
+            </p>
           </Reveal>
         </div>
       </section>
