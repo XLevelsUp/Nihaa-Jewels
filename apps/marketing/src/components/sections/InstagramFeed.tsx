@@ -1,15 +1,10 @@
-// "Gallery wall" of the latest Instagram posts, fetched from Meta every half hour: a brand panel beside a staggered three-column wall on desktop, a swipeable strip on phones. Hidden on the live site whenever the feed is unavailable.
+// Compact Instagram band with the 3 latest reels (a row on tablet and desktop, a swipe strip on phones), fetched from Meta every half hour and hidden on the live site when unavailable.
 
-import Image from 'next/image';
-import { Layers, Play } from 'lucide-react';
+import InstagramReels, { type ReelCardData } from './InstagramReels';
+import { getInstagramReels } from '@/lib/instagram';
 
-import Reveal from '@/components/ui/Reveal';
-import { getInstagramFeed, type InstagramPost } from '@/lib/instagram';
+const REEL_COUNT = 3;
 
-const WALL_SIZE = 6;
-const STRIP_SIZE = 9;
-
-// Lucide no longer ships brand marks, so the Instagram glyph is drawn here.
 function InstagramGlyph({ size = 18 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} aria-hidden="true">
@@ -20,128 +15,81 @@ function InstagramGlyph({ size = 18 }: { size?: number }) {
   );
 }
 
-const dateLabel = (iso: string) => new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
-
 function firstLine(caption: string) {
   const line = caption.split('\n')[0].replace(/#[\p{L}\p{N}_]+/gu, '').trim();
   return line.length > 90 ? `${line.slice(0, 88).trimEnd()}…` : line;
 }
 
-function Tile({ post, sizes, className = '' }: { post: InstagramPost; sizes: string; className?: string }) {
-  const text = firstLine(post.caption);
-  return (
-    <a
-      href={post.permalink}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={`${text || 'Instagram post'}, ${dateLabel(post.postedAt)}. Opens Instagram.`}
-      className={`group relative block overflow-hidden ${className}`}
-      style={{ background: 'var(--c-icing)' }}
-    >
-      <Image
-        src={post.imageUrl}
-        alt={text || 'Sakthi Chains on Instagram'}
-        fill
-        sizes={sizes}
-        className="object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.06]"
-      />
-      {post.kind !== 'image' && (
-        <span
-          className="absolute right-2.5 top-2.5 grid h-7 w-7 place-items-center rounded-full"
-          style={{ background: 'rgba(20, 6, 8, 0.45)', color: '#F7ECD9' }}
-          aria-hidden="true"
-        >
-          {post.kind === 'video' ? <Play size={12} fill="currentColor" /> : <Layers size={13} />}
-        </span>
-      )}
-      <span
-        className="pointer-events-none absolute inset-0 flex flex-col justify-end p-4 opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100"
-        style={{ background: 'linear-gradient(180deg, rgba(94, 0, 26, 0) 35%, rgba(94, 0, 26, 0.88) 100%)', color: '#F7ECD9' }}
-        aria-hidden="true"
-      >
-        {text && <span className="line-clamp-3 text-[0.8rem] leading-snug">{text}</span>}
-        <span className="mt-1.5 text-[0.62rem] uppercase tracking-[0.2em]" style={{ color: 'var(--c-champagne)' }}>
-          {dateLabel(post.postedAt)}
-        </span>
-      </span>
-    </a>
-  );
-}
-
 export default async function InstagramFeed() {
-  const { username, profileUrl, posts, problem } = await getInstagramFeed(STRIP_SIZE);
+  const { username, profileUrl, posts, problem } = await getInstagramReels(REEL_COUNT);
 
   if (posts.length === 0) {
     if (process.env.NODE_ENV === 'production') return null;
-    // Development only: show where the section will sit and what is missing.
     return (
-      <section aria-label="Instagram feed setup" className="surface-page pt-12 md:pt-20">
+      <section aria-label="Instagram reels setup" className="surface-page pt-12 md:pt-20">
         <div className="container-wide">
-          <div className="p-8 text-center" style={{ border: '1px dashed var(--c-border-firm)', background: 'var(--c-product-card)' }}>
-            <p className="lux-eyebrow">Instagram section (visible in development only)</p>
-            <p className="lux-body mx-auto mt-3 text-center text-[0.88rem]">{problem ?? 'Instagram returned no posts.'}</p>
+          <div className="p-6 text-center" style={{ border: '1px dashed var(--c-border-firm)', background: 'var(--c-product-card)' }}>
+            <p className="lux-eyebrow">Instagram reels (visible in development only)</p>
+            <p className="lux-body mx-auto mt-3 text-center text-[0.88rem]">{problem ?? 'Instagram returned no reels.'}</p>
           </div>
         </div>
       </section>
     );
   }
 
-  const wall = posts.slice(0, WALL_SIZE);
-  const columns = [0, 1, 2].map((c) => wall.filter((_, i) => i % 3 === c));
+  const reels: ReelCardData[] = posts.map((p) => ({
+    id: p.id,
+    videoUrl: `/api/instagram/reels/video/${p.id}`,
+    posterUrl: `/_next/image?url=${encodeURIComponent(p.imageUrl)}&w=640&q=75`,
+    permalink: p.permalink,
+    text: firstLine(p.caption),
+    dateLabel: new Date(p.postedAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', timeZone: 'Asia/Kolkata' }),
+  }));
   const handle = username ? `@${username}` : 'Instagram';
 
-  const follow = (
-    <a href={profileUrl} target="_blank" rel="noopener noreferrer" className="lux-button">
-      <InstagramGlyph size={16} />
-      Follow {handle}
-    </a>
-  );
-
   return (
-    <section aria-labelledby="instagram-heading" className="surface-page overflow-hidden pt-16 md:pt-24">
-      <div className="container-wide grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
-        <Reveal className="lg:col-span-4">
-          <p className="lux-eyebrow flex items-center gap-2">
-            <InstagramGlyph size={14} />
-            On Instagram
-          </p>
-          <h2 id="instagram-heading" className="lux-display mt-4 break-words" style={{ fontSize: 'clamp(2.1rem, 4vw, 3.4rem)' }}>
-            <a href={profileUrl} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-[var(--c-burgundy)]">
-              {handle}
+    <section aria-labelledby="instagram-heading" className="chrome-block mt-12 overflow-hidden py-10 md:mt-20 md:py-14">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{ background: 'radial-gradient(50rem 22rem at 50% 60%, rgba(241, 221, 180, 0.12), transparent 70%)' }}
+      />
+      <div className="container-wide relative">
+        <div className="mx-auto mb-6 flex max-w-3xl items-end justify-between gap-4 md:mb-8">
+          <div>
+            <p className="lux-eyebrow flex items-center gap-2" style={{ color: '#F1DDB4' }}>
+              <InstagramGlyph size={14} />
+              Latest reels
+            </p>
+            <h2 id="instagram-heading" className="lux-display mt-1" style={{ fontSize: 'clamp(1.4rem, 2.4vw, 2rem)', color: '#FFF8EC' }}>
+              <a
+                href={profileUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition-colors hover:text-[#F1DDB4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F1DDB4]"
+                aria-label={`${handle} on Instagram. Opens in a new tab.`}
+              >
+                {handle}
+              </a>
+            </h2>
+          </div>
+          <div className="shrink-0">
+            <a
+              href={profileUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full px-5 text-[0.7rem] font-semibold uppercase tracking-[0.2em] shadow-[0_8px_24px_-10px_rgba(0,0,0,0.6)] transition-[filter,transform] duration-300 hover:brightness-110 motion-safe:hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F1DDB4]"
+              style={{ background: '#F1DDB4', color: '#5E001A' }}
+              aria-label={`Follow ${handle} on Instagram. Opens in a new tab.`}
+            >
+              <InstagramGlyph size={16} />
+              Follow
             </a>
-          </h2>
-          <p className="lux-body mt-4">
-            New pieces as they leave the bench, behind the scenes at the showroom, and how our customers wear their gold, silver and diamond pieces.
-          </p>
-          <div className="mt-8 hidden lg:block">{follow}</div>
-        </Reveal>
-
-        {/* Desktop: three columns with the middle one dropped, so the posts hang like a gallery wall. */}
-        <div className="hidden grid-cols-3 gap-4 lg:col-span-8 lg:grid">
-          {columns.map((col, c) => (
-            <div key={c} className={`flex flex-col gap-4 ${c === 1 ? 'translate-y-14' : ''}`}>
-              {col.map((post, i) => (
-                <Reveal key={post.id} delay={(c + i) * 0.08}>
-                  <Tile post={post} sizes="(max-width: 1280px) 22vw, 300px" className="aspect-[4/5]" />
-                </Reveal>
-              ))}
-            </div>
-          ))}
+          </div>
         </div>
 
-        {/* Phones and tablets: a swipeable strip that peeks past the edge, hinting there is more. */}
-        <div className="lg:hidden">
-          <ul className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:-mx-6 sm:px-6">
-            {posts.slice(0, STRIP_SIZE).map((post) => (
-              <li key={post.id} className="w-[68%] shrink-0 snap-start sm:w-[40%]">
-                <Tile post={post} sizes="(max-width: 640px) 68vw, 40vw" className="aspect-[4/5]" />
-              </li>
-            ))}
-          </ul>
-          <div className="mt-8">{follow}</div>
-        </div>
+        <InstagramReels reels={reels} />
       </div>
-      <div className="hidden h-12 lg:block" aria-hidden="true" />
     </section>
   );
 }

@@ -9,7 +9,8 @@ const cspHeader = `
     default-src 'self';
     script-src 'self' 'unsafe-eval' 'unsafe-inline' https://www.googletagmanager.com;
     style-src 'self' 'unsafe-inline';
-    img-src 'self' blob: data: https://images.unsplash.com https://www.google-analytics.com ${supabaseOrigin};
+    img-src 'self' blob: data: https://images.unsplash.com https://www.google-analytics.com https://*.cdninstagram.com https://*.fbcdn.net ${supabaseOrigin};
+    media-src 'self' https://*.cdninstagram.com https://*.fbcdn.net;
     font-src 'self' data:;
     connect-src 'self' https://www.google-analytics.com https://script.google.com https://script.googleusercontent.com ${supabaseOrigin};
     frame-src https://www.google.com https://maps.google.com;
