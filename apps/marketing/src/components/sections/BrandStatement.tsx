@@ -41,7 +41,7 @@ export default function BrandStatement() {
           {PLATES.map((plate, i) => (
             <li key={plate.key}>
               <Reveal delay={i * 0.08}>
-                <Link href={plate.href} className="group block" aria-label={`${plate.type} jewellery: ${plate.caption}`}>
+                <Link href={plate.href} className="group block">
                   <div className="relative aspect-square overflow-hidden sm:aspect-[4/5]" style={{ background: 'var(--c-icing)' }}>
                     <ImageSlot
                       slot={homeSlot(plate.key)}
@@ -50,7 +50,7 @@ export default function BrandStatement() {
                     />
                   </div>
                   <p className="mt-2 flex items-baseline gap-2 sm:mt-3">
-                    <span className="hidden text-[0.8rem] sm:inline" style={{ color: 'var(--c-gold-ink)' }}>{plate.numeral}</span>
+                    <span aria-hidden="true" className="hidden text-[0.8rem] sm:inline" style={{ color: 'var(--c-gold-ink)' }}>{plate.numeral}</span>
                     <span className="text-[0.72rem] font-medium uppercase tracking-[0.16em] transition-colors group-hover:text-[var(--c-burgundy)] sm:text-[0.7rem]">
                       {plate.type}
                     </span>

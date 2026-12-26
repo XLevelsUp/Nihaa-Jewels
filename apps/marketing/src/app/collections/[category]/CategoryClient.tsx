@@ -37,7 +37,7 @@ export default function CategoryClient({ category, products, subCategories, foot
             sx={{
               display: 'block',
               mb: 1,
-              color: alpha(theme.palette.primary.main, 0.6),
+              color: 'primary.main',
               letterSpacing: '0.2em',
             }}
           >
@@ -69,7 +69,7 @@ export default function CategoryClient({ category, products, subCategories, foot
           )}
 
           {products.length > 0 && (
-            <Typography sx={{ color: 'text.secondary', fontSize: '0.75rem', mt: 2, opacity: 0.7 }}>
+            <Typography sx={{ color: 'text.secondary', fontSize: '0.75rem', mt: 2 }}>
               {INDICATIVE_PRICE_DISCLAIMER}
             </Typography>
           )}
@@ -86,6 +86,7 @@ export default function CategoryClient({ category, products, subCategories, foot
           resultCount={products.length}
         />
 
+        <h2 className="sr-only">{category.name} designs</h2>
         <ProductGrid products={products} />
 
         <Box
@@ -118,7 +119,7 @@ export default function CategoryClient({ category, products, subCategories, foot
               fontSize: '0.9rem',
             }}
           >
-            Gold is best judged in the hand. Book a private viewing at our Coimbatore store and our
+            Jewellery is best judged in the hand. Book a private viewing at our Coimbatore store and our
             team will have pieces ready for you.
           </Typography>
           <Box sx={{ display: 'flex', justifyContent: 'center' }}>

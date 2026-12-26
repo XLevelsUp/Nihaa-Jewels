@@ -102,16 +102,16 @@ export default function StoresPage() {
                     </h2>
                     <dl className="mt-5 flex flex-col gap-3 text-[0.9rem]">
                       <div className="flex gap-3">
-                        <MapPin size={17} strokeWidth={1.5} className="mt-0.5 shrink-0" style={{ color: 'var(--c-burgundy)' }} aria-hidden="true" />
-                        <div><dt className="sr-only">Address</dt><dd className="leading-relaxed">{s.address}</dd></div>
+                        <dt className="mt-0.5 shrink-0"><MapPin size={17} strokeWidth={1.5} style={{ color: "var(--c-burgundy)" }} aria-hidden="true" /><span className="sr-only">Address</span></dt>
+                        <dd className="leading-relaxed">{s.address}</dd>
                       </div>
                       <div className="flex gap-3">
-                        <Clock size={17} strokeWidth={1.5} className="mt-0.5 shrink-0" style={{ color: 'var(--c-burgundy)' }} aria-hidden="true" />
-                        <div><dt className="sr-only">Hours</dt><dd>{s.hours}<br />Sunday closed</dd></div>
+                        <dt className="mt-0.5 shrink-0"><Clock size={17} strokeWidth={1.5} style={{ color: "var(--c-burgundy)" }} aria-hidden="true" /><span className="sr-only">Hours</span></dt>
+                        <dd>{s.hours}<br />Sunday closed</dd>
                       </div>
                       <div className="flex gap-3">
-                        <Phone size={17} strokeWidth={1.5} className="mt-0.5 shrink-0" style={{ color: 'var(--c-burgundy)' }} aria-hidden="true" />
-                        <div><dt className="sr-only">Phone</dt><dd><a href={s.phoneHref} className="tabular-nums underline-offset-4 hover:underline">{s.phone}</a></dd></div>
+                        <dt className="mt-0.5 shrink-0"><Phone size={17} strokeWidth={1.5} style={{ color: "var(--c-burgundy)" }} aria-hidden="true" /><span className="sr-only">Phone</span></dt>
+                        <dd><a href={s.phoneHref} className="tabular-nums underline-offset-4 hover:underline">{s.phone}</a></dd>
                       </div>
                     </dl>
                     <div className="mt-auto flex flex-wrap gap-3 pt-6">

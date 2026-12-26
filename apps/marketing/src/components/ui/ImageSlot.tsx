@@ -3,6 +3,8 @@
 import Image from 'next/image';
 import { ImagePlus } from 'lucide-react';
 
+import AmbientVideo from './AmbientVideo';
+
 import type { ResolvedSlot } from '@/constants/homepageImages';
 
 const SHOW_PATHS = process.env.NODE_ENV !== 'production';
@@ -16,19 +18,7 @@ interface ImageSlotProps {
 
 export default function ImageSlot({ slot, sizes, priority = false, className = '' }: ImageSlotProps) {
   if (slot.src && /\.(webm|mp4)$/.test(slot.src)) {
-    return (
-      <video
-        src={slot.src}
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="metadata"
-        role="img"
-        aria-label={slot.alt}
-        className={`absolute inset-0 h-full w-full ${slot.fit === 'contain' ? 'object-contain' : 'object-cover'} ${className}`}
-      />
-    );
+    return <AmbientVideo src={slot.src} label={slot.alt || slot.label} fit={slot.fit === 'contain' ? 'contain' : 'cover'} className={className} />;
   }
   if (slot.src) {
     return (
