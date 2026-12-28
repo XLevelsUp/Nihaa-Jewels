@@ -85,7 +85,8 @@ export default function StaticBrandHero() {
               loop
               playsInline
               preload="auto"
-              aria-label="Sakthi Chains collection film"
+              aria-hidden="true"
+              tabIndex={-1}
               className="h-full w-full object-cover"
               onPlay={() => setPlaying(true)}
               onPause={() => setPlaying(false)}

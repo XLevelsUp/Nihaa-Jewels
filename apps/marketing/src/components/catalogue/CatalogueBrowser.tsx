@@ -144,6 +144,7 @@ export default function CatalogueBrowser({ products, groups, emptyMessage }: Cat
           <label className="flex items-center gap-2 text-[0.78rem]">
             <span className="text-soft hidden sm:inline">Sort</span>
             <select
+              aria-label="Sort designs"
               value={params.get('sort') ?? ''}
               onChange={(e) => set('sort', e.target.value)}
               className="min-h-10 cursor-pointer border bg-transparent px-3 text-[0.8rem]"

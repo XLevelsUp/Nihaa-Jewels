@@ -128,6 +128,7 @@ export default async function CollectionsPage({ searchParams }: PageProps) {
         )}
 
         <div className="mt-10 md:mt-12">
+          <h2 className="sr-only">{heading} designs</h2>
           <CatalogueBrowser
             products={products}
             groups={groups}
